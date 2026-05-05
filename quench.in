@@ -1,0 +1,47 @@
+
+#################################################################
+# Generalized quench from dump snapshots (108 atoms)
+# Usage: -var metal Ni -var temp 5000 -var step 5000000 -var rate 10
+#################################################################
+
+# ---------- Setup ----------
+units metal
+atom_style atomic
+boundary p p p
+timestep 0.001
+
+# ---------- Read configuration ----------
+read_data ${metal}-108atoms.lmp
+read_dump ${metal}_108_${temp}K.dump ${step} x y z vx vy vz box yes
+
+# ---------- Define interactions ----------
+pair_style eam/alloy
+pair_coeff * * ${metal}.eam ${metal}
+
+neighbor 2.0 bin
+neigh_modify delay 0 every 1 check yes
+
+# ---------- Order parameters ----------
+compute orient all orientorder/atom
+compute q4_avg all reduce ave c_orient[1]
+compute q6_avg all reduce ave c_orient[2]
+
+thermo_style custom step temp c_q4_avg c_q6_avg
+thermo 200
+
+# ---------- Quench ----------
+# rate is in K/ps; timestep is 0.001 ps
+variable nsteps equal ceil((${temp}-300.0)*1000.0/${rate})
+fix f_quench all nvt temp ${temp} 300 0.1
+
+dump trajectory all custom 100 quenching/${metal}_108_quench_${temp}K_${step}_${rate}Kps.dump id type x y z vx vy vz c_orient[1] c_orient[2]
+dump_modify trajectory sort id
+
+run ${nsteps}
+
+# ---------- Cleanup ----------
+unfix f_quench
+undump trajectory
+uncompute orient
+uncompute q4_avg
+uncompute q6_avg

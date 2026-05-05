@@ -1,0 +1,29 @@
+units                   metal
+atom_style              atomic
+boundary                p p p
+
+read_data               Pb-108atoms.lmp
+
+pair_style              eam/alloy
+pair_coeff              * * Pb.eam Pb
+
+
+velocity                all create ${T} 4928459 mom yes rot yes dist gaussian #change
+
+timestep       0.001
+
+
+
+
+fix 1 all nvt temp ${T} ${T} 0.1 #change
+
+
+
+thermo_style    custom step temp pe ke etotal press pxx pyy pzz pxy pyz pxz vol density
+thermo          200
+
+dump trajectory all custom 100 Pb_108_${T}K.dump id type x y z vx vy vz #change
+dump_modify trajectory sort id
+
+run 10000000
+unfix 1

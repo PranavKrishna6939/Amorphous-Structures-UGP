@@ -1,0 +1,7 @@
+cluster_0_color=red
+cluster_1_color=green
+cluster_membership_dump_type_1=cluster_0
+cluster_membership_dump_type_3=cluster_1
+cluster_membership_dump_file=Au_108_clusters_all_atoms_2500K_5000000_10Kps.dump
+cluster_0_center_atom_id=49 center_q4=0.18666500 center_q6=0.53754600
+cluster_1_center_atom_id=51 center_q4=0.14916200 center_q6=0.46223600

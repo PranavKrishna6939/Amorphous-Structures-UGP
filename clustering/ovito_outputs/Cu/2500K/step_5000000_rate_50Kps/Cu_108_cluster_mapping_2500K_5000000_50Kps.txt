@@ -1,0 +1,7 @@
+cluster_0_color=red
+cluster_1_color=green
+cluster_membership_dump_type_1=cluster_0
+cluster_membership_dump_type_3=cluster_1
+cluster_membership_dump_file=Cu_108_clusters_all_atoms_2500K_5000000_50Kps.dump
+cluster_0_center_atom_id=53 center_q4=0.18905700 center_q6=0.55869900
+cluster_1_center_atom_id=25 center_q4=0.19161200 center_q6=0.56474200
